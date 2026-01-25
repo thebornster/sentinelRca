@@ -2,6 +2,7 @@ import json
 import boto3
 from parser import parse_logs
 from anomaly import detect_anomalies
+from correlation import correlate_events
 
 s3 = boto3.client("s3")
 
@@ -18,12 +19,19 @@ def lambda_handler(event, context):
 
     print("Detected anomalies:")
     print(anomalies)
+    
 
+    correlated = correlate_events(events)
+    print("Correlated events by request_id:")
+    for rid, ev_list in correlated.items():
+        print(rid, ev_list)
     return {
         "statusCode": 200,
         "body": json.dumps({
             "total_events": len(events),
             "anomalies": anomalies
+            "correlated_events": {rid: [e for e in ev_list] 
+            for rid, ev_list in correlated.items()}
         })
     }
 
