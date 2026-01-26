@@ -29,7 +29,7 @@ def lambda_handler(event, context):
         "statusCode": 200,
         "body": json.dumps({
             "total_events": len(events),
-            "anomalies": anomalies
+            "anomalies": anomalies, 
             "correlated_events": {rid: [e for e in ev_list] 
             for rid, ev_list in correlated.items()}
         })
