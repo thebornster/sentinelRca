@@ -3,6 +3,8 @@ import boto3
 from parser import parse_logs
 from anomaly import detect_anomalies
 from correlation import correlate_events
+from llm_rca import generate_rca
+
 
 s3 = boto3.client("s3")
 
@@ -25,13 +27,22 @@ def lambda_handler(event, context):
     print("Correlated events by request_id:")
     for rid, ev_list in correlated.items():
         print(rid, ev_list)
+    
+    # Generate RCA summary using LLM
+    rca_summary = generate_rca(anomalies, correlated)
+    print("Generated RCA Summary:")
+    print(rca_summary)
+
     return {
         "statusCode": 200,
         "body": json.dumps({
             "total_events": len(events),
             "anomalies": anomalies, 
-            "correlated_events": {rid: [e for e in ev_list] 
-            for rid, ev_list in correlated.items()}
+            "correlated_events": {
+                rid: [e for e in ev_list] for rid, ev_list in correlated.items()
+                },
+            "rca_summary": rca_summary
         })
     }
+
 
