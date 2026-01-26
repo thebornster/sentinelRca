@@ -37,6 +37,26 @@ def lambda_handler(event, context):
         print("LLM failed:", e)
         rca_summary = "LLM failed"
 
+    output_bucket = "sentinel-rca-logs-output"
+    output_key = key.replace(".jsonl", "_rca.json")  # same name, but _rca.json
+
+    output_body = {
+        "total_events": len(events),
+        "anomalies": anomalies,
+        "correlated_events": correlated,
+        "rca_summary": rca_summary
+    }
+
+    s3.put_object(
+        Bucket=output_bucket,
+        Key=output_key,
+        Body=json.dumps(output_body, indent=2)
+    )
+
+    print(f"RCA saved to s3://{output_bucket}/{output_key}")
+
+
+
     return {
         "statusCode": 200,
         "body": json.dumps({
