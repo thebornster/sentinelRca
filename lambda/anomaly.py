@@ -1,24 +1,25 @@
 from collections import defaultdict
 
-ERROR_THRESHOLD = 2  # Change based on testing
-
 def detect_anomalies(events):
     """
-    Rule based anomaly detection
-      Counts error events per service
-      Flags services with error count >= threshold
+    Detects:
+    - Requests with many errors
+    - Services with many errors
     """
-    error_counts = defaultdict(int)
+    service_errors = defaultdict(int)
+    request_errors = defaultdict(int)
 
-    for event in events:
-        if event.get("level") == "ERROR":
-            error_counts[event["service"]] += 1
+    for e in events:
+        if e["level"] == "ERROR":
+            service_errors[e["service"]] += 1
+            request_errors[e.get("request_id", "unknown")] += 1
 
     anomalies = {
-        service: count
-        for service, count in error_counts.items()
-        if count >= ERROR_THRESHOLD
+        "service_error_counts": dict(service_errors),
+        "request_error_counts": dict(request_errors),
+        "suspicious_requests": {
+            rid: count for rid, count in request_errors.items() if count >= 2
+        }
     }
 
     return anomalies
-
