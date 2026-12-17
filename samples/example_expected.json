@@ -1,0 +1,75 @@
+{
+  "total_events": 7,
+  "anomalies": {
+    "service_error_counts": {
+      "payments": 2,
+      "api-gateway": 1
+    },
+    "request_error_counts": {
+      "req-1": 2,
+      "req-3": 1
+    },
+    "suspicious_requests": {
+      "req-1": 2
+    }
+  },
+  "correlated_events": {
+    "req-1": [
+      {
+        "timestamp": "2026-01-25T20:00:00Z",
+        "service": "api-gateway",
+        "level": "INFO",
+        "message": "GET /checkout",
+        "request_id": "req-1"
+      },
+      {
+        "timestamp": "2026-01-25T20:00:01Z",
+        "service": "orders",
+        "level": "INFO",
+        "message": "create order",
+        "request_id": "req-1"
+      },
+      {
+        "timestamp": "2026-01-25T20:00:02Z",
+        "service": "payments",
+        "level": "ERROR",
+        "message": "connection pool exhausted",
+        "request_id": "req-1"
+      },
+      {
+        "timestamp": "2026-01-25T20:00:03Z",
+        "service": "api-gateway",
+        "level": "ERROR",
+        "message": "upstream 503 from payments",
+        "request_id": "req-1"
+      }
+    ],
+    "req-2": [
+      {
+        "timestamp": "2026-01-25T20:00:05Z",
+        "service": "api-gateway",
+        "level": "INFO",
+        "message": "GET /health",
+        "request_id": "req-2"
+      }
+    ],
+    "req-3": [
+      {
+        "timestamp": "2026-01-25T20:00:06Z",
+        "service": "payments",
+        "level": "ERROR",
+        "message": "connection pool exhausted",
+        "request_id": "req-3"
+      }
+    ],
+    "no_id": [
+      {
+        "timestamp": "2026-01-25T20:00:07Z",
+        "service": "orders",
+        "level": "WARN",
+        "message": "retrying payment"
+      }
+    ]
+  },
+  "rca_summary": "mocked RCA"
+}

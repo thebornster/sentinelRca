@@ -9,13 +9,17 @@ The system automatically processes system log files stored in AWS S3, detects an
 ## Directory Structure
 
 ```
-sentinel-rca/
+sentinelRca/
 ├── lambda/
 │   ├── lambda_function.py
 │   ├── parser.py
 │   ├── anomaly.py
 │   ├── correlation.py
 │   └── llm_rca.py
+├── samples/
+│   ├── example.jsonl
+│   └── example_expected.json
+├── tests/
 ├── requirements.txt
 └── README.md
 ```
@@ -35,8 +39,8 @@ sentinel-rca/
 1. **Clone repository**
 
 ```bash
-git clone <your-repo-url>
-cd sentinel-rca
+git clone https://github.com/thebornster/sentinelRca.git
+cd sentinelRca
 ```
 
 2. **Install dependencies**
@@ -63,6 +67,20 @@ export OPENAI_MODEL=gpt-4
 
 * Upload code zip to AWS Lambda or deploy via CI/CD
 * Set S3 triggers for input bucket
+
+## Tests
+
+The tests run offline: S3 and the OpenAI call are mocked.
+
+```bash
+pip install pytest
+python -m pytest tests
+```
+
+`samples/example.jsonl` is a small log with a payments failure that cascades
+into the API gateway, plus one invalid line and one line missing a field.
+`samples/example_expected.json` is the output the Lambda writes for it, with
+the LLM summary replaced by `"mocked RCA"`.
 
 ## Usage
 

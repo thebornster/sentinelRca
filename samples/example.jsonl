@@ -1,0 +1,9 @@
+{"timestamp": "2026-01-25T20:00:00Z", "service": "api-gateway", "level": "INFO", "message": "GET /checkout", "request_id": "req-1"}
+{"timestamp": "2026-01-25T20:00:02Z", "service": "payments", "level": "ERROR", "message": "connection pool exhausted", "request_id": "req-1"}
+{"timestamp": "2026-01-25T20:00:01Z", "service": "orders", "level": "INFO", "message": "create order", "request_id": "req-1"}
+{"timestamp": "2026-01-25T20:00:03Z", "service": "api-gateway", "level": "ERROR", "message": "upstream 503 from payments", "request_id": "req-1"}
+{"timestamp": "2026-01-25T20:00:05Z", "service": "api-gateway", "level": "INFO", "message": "GET /health", "request_id": "req-2"}
+{"timestamp": "2026-01-25T20:00:06Z", "service": "payments", "level": "ERROR", "message": "connection pool exhausted", "request_id": "req-3"}
+{"timestamp": "2026-01-25T20:00:07Z", "service": "orders", "level": "WARN", "message": "retrying payment"}
+not json
+{"timestamp": "2026-01-25T20:00:08Z", "service": "orders", "message": "missing level"}
